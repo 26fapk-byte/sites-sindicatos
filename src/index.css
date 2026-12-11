@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: Archivo, Inter, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply font-sans text-neutral-800 antialiased; }
+h1, h2, h3 { @apply font-display; }
