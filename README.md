@@ -11,7 +11,7 @@ npm run dev:sintramacu     # SINTRAMAÇU
 
 ## Cloudflare
 SINTRAMAÇU: Pages (`sintramacu.pages.dev`).
-SINTRAJF: Worker com assets estáticos (`wrangler.sintrajf.jsonc`): build `SITE=sintrajf npm run build`, deploy `npx wrangler deploy -c wrangler.sintrajf.jsonc`.
+SINTRAJF: Worker `sintrajf-novo` com assets estáticos (`wrangler.sintrajf.jsonc`): build `SITE=sintrajf npm run build`, deploy `npx wrangler deploy -c wrangler.sintrajf.jsonc`.
 
 ### Pages (referência)
 - Build command: `npm run build`
