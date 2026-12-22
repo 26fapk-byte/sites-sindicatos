@@ -24,16 +24,16 @@ export const sintramacu: Site = {
     poster: 'https://images.pexels.com/photos/15016531/pexels-photo-15016531.jpeg?auto=compress&cs=tinysrgb&w=1600',
     marcos: [
       { titulo: 'Lei 12.023', sub: 'Trabalho avulso' },
-      { titulo: 'Sob demanda', sub: 'Diária ou contrato' },
+      { titulo: 'Diárias', sub: 'ou acordo coletivo' },
       { titulo: 'Leste de MG', sub: '3 polos atendidos' },
     ],
   },
-  faixa: ['Lei Federal nº 12.023/2009', 'Carga e descarga', 'Equipes sob demanda', 'Manhuaçu', 'Vale do Aço', 'Governador Valadares'],
+  faixa: ['Lei Federal nº 12.023/2009', 'Carga e descarga', 'Diárias ou acordo coletivo', 'Manhuaçu', 'Vale do Aço', 'Governador Valadares'],
   servicos: [
     { icone: 'caminhao', titulo: 'Carga e Descarga', texto: 'Carregamento e descarregamento de caminhões, carretas e contêineres, no ritmo combinado com a sua operação.' , foto: 'https://images.pexels.com/photos/5876475/pexels-photo-5876475.jpeg?auto=compress&cs=tinysrgb&w=800' },
     { icone: 'caixas', titulo: 'Movimentação Interna', texto: 'Separação, paletização, organização de mercadorias e abastecimento de áreas de armazenagem.' , foto: 'https://images.pexels.com/photos/35665496/pexels-photo-35665496.jpeg?auto=compress&cs=tinysrgb&w=800' },
     { icone: 'prancheta', titulo: 'Apoio Logístico', texto: 'Conferência de volumes, apoio no recebimento e na expedição de mercadorias.' , foto: 'https://images.pexels.com/photos/4487383/pexels-photo-4487383.jpeg?auto=compress&cs=tinysrgb&w=800' },
-    { icone: 'mais', titulo: 'Sob Medida', texto: 'Equipes por diária ou por período, para safras, picos sazonais, inventários e demandas pontuais.' , foto: 'https://images.pexels.com/photos/34908275/pexels-photo-34908275.jpeg?auto=compress&cs=tinysrgb&w=800' },
+    { icone: 'mais', titulo: 'Sob Medida', texto: 'Equipes por diária ou por acordo coletivo, para safras, picos sazonais, inventários e demandas pontuais.' , foto: 'https://images.pexels.com/photos/34908275/pexels-photo-34908275.jpeg?auto=compress&cs=tinysrgb&w=800' },
   ],
   regiao: {
     titulo: 'Presença no Leste de Minas',
@@ -47,9 +47,13 @@ export const sintramacu: Site = {
   porque: [
     { titulo: 'Amparo legal', texto: 'O trabalho avulso em movimentação de mercadorias tem lei própria (12.023/2009), com intermediação do sindicato.' },
     { titulo: 'Um só ponto de contato', texto: 'Você combina a demanda com o sindicato, que organiza a escala e a equipe.' },
-    { titulo: 'Flexibilidade', texto: 'Equipe do tamanho da sua necessidade: por diária, por produção ou por período.' },
+    { titulo: 'Flexibilidade', texto: 'Equipe do tamanho da sua necessidade: por diária ou por acordo coletivo.' },
   ],
-  contatos: [], // PENDENTE: diretoria (nomes, cargos, telefones)
+  contatos: [
+    { setor: 'Presidente', nome: 'Valmir José Siqueira', descricao: '', telefone: '(33) 8455-9567', whatsapp: '553384559567' },
+    { setor: 'Administrador', nome: 'Olivio José Siqueira Filho', descricao: '', telefone: '(33) 99803-6516', whatsapp: '5533998036516' },
+    { setor: 'Vice-tesoureiro', nome: 'Valdir Siqueira', descricao: '', telefone: '(33) 8424-2752', whatsapp: '553384242752' },
+  ],
   vagas: {
     titulo: 'Quer trabalhar com o SINTRAMAÇU?',
     texto: 'Cadastre-se pra entrar na escala do sindicato.',
@@ -60,9 +64,9 @@ export const sintramacu: Site = {
     { p: 'Como funciona a contratação pelo sindicato?', r: 'A empresa informa a demanda (dias, horários e volume) e o SINTRAMAÇU organiza a equipe. O trabalho avulso em movimentação de mercadorias segue a Lei 12.023/2009, que prevê a intermediação do sindicato.' },
     { p: 'Vocês atendem fora de Manhuaçu?', r: 'Sim. Além de Manhuaçu e região, atendemos empresas do Vale do Aço e de Governador Valadares.' },
     { p: 'Como é feito o orçamento?', r: 'O valor depende do tipo de serviço, do número de trabalhadores, da escala e do tempo de contrato. Fale com a gente pra receber uma proposta.' },
-    { p: 'Dá pra contratar só pra um dia ou um pico de movimento?', r: 'Sim. Atendemos por diária, por período ou de forma contínua.' },
+    { p: 'Dá pra contratar só pra um dia ou um pico de movimento?', r: 'Sim. Atendemos por diária ou por acordo coletivo.' },
   ],
-  // whatsapp: PENDENTE (ele vai providenciar um chip novo)
+  whatsapp: '5533998036516',
   email: 'Sintramassu1@outlook.com',
   cnpj: '22.058.432/0001-96',
   ano: new Date().getFullYear(),

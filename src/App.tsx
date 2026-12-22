@@ -228,7 +228,7 @@ export default function App({ site }: { site: Site }) {
                     <GlowCard className="flex h-full flex-col p-7">
                       <span className="block text-[11px] font-bold tracking-[.14em] text-[var(--primaria)] uppercase">{c.setor}</span>
                       <b className="mt-2 block text-lg text-neutral-900">{c.nome}</b>
-                      <p className="mt-2 mb-6 flex-1 text-sm text-neutral-500">{c.descricao}</p>
+                      {c.descricao ? <p className="mt-2 mb-6 flex-1 text-sm text-neutral-500">{c.descricao}</p> : <div className="mb-6 flex-1" />}
                       {c.whatsapp && (
                         <a href={`https://wa.me/${c.whatsapp}`} target="_blank" className="flex items-center justify-center gap-2 rounded-xl border border-black/10 py-3 text-sm font-semibold transition hover:border-[var(--primaria)] hover:bg-[var(--primaria)] hover:text-white">
                           <MessageCircle size={16} /> {c.telefone}
