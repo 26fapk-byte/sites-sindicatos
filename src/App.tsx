@@ -12,6 +12,16 @@ const ICONES: Record<Icone, typeof Truck> = {
   caminhao: Truck, empilhadeira: Forklift, prancheta: ClipboardCheck, pessoas: Users, caixas: Boxes, mais: Plus,
 }
 
+function saudacao() {
+  const h = Number(new Intl.DateTimeFormat('pt-BR', { hour: 'numeric', hour12: false, timeZone: 'America/Sao_Paulo' }).format(new Date()))
+  return h >= 5 && h < 12 ? 'Bom dia' : h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite'
+}
+
+function linkPessoa(site: Site, c: { nome: string; whatsapp?: string }) {
+  const primeiro = c.nome.split(' ')[0]
+  return `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(`${saudacao()}, ${primeiro}! Vim pelo site do ${site.sigla} e gostaria de falar com você.`)}`
+}
+
 function linkContato(site: Site, msg: string, numero?: string) {
   const n = numero ?? site.whatsapp
   if (n) return `https://wa.me/${n}?text=${encodeURIComponent(msg)}`
@@ -34,7 +44,7 @@ export default function App({ site }: { site: Site }) {
   const { scrollYProgress } = useScroll()
   const barra = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
   const canal = site.whatsapp ? 'WhatsApp' : 'E-mail'
-  const proposta = linkContato(site, `Olá! Gostaria de solicitar uma proposta do ${site.sigla}.`)
+  const proposta = linkContato(site, `${saudacao()}! Vim pelo site do ${site.sigla} e gostaria de solicitar uma proposta.`)
 
   useEffect(() => {
     const f = () => setRolou(window.scrollY > 40)
@@ -56,7 +66,7 @@ export default function App({ site }: { site: Site }) {
   const enviarCadastro = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
-    const msg = `Cadastro pelo site ${site.sigla}\nNome: ${f.get('nome')}\nTelefone: ${f.get('tel')}\nCidade: ${f.get('cidade')}\nFunção: ${f.get('funcao')}`
+    const msg = `${saudacao()}! Quero me cadastrar pelo site do ${site.sigla}.\nNome: ${f.get('nome')}\nTelefone: ${f.get('tel')}\nCidade: ${f.get('cidade')}\nFunção: ${f.get('funcao')}`
     window.open(site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}` : `mailto:${site.email}?subject=${encodeURIComponent('Cadastro de trabalhador - site')}&body=${encodeURIComponent(msg)}`, '_blank')
   }
 
@@ -230,7 +240,7 @@ export default function App({ site }: { site: Site }) {
                       <b className="mt-2 block text-lg text-neutral-900">{c.nome}</b>
                       {c.descricao ? <p className="mt-2 mb-6 flex-1 text-sm text-neutral-500">{c.descricao}</p> : <div className="mb-6 flex-1" />}
                       {c.whatsapp && (
-                        <a href={`https://wa.me/${c.whatsapp}`} target="_blank" className="flex items-center justify-center gap-2 rounded-xl border border-black/10 py-3 text-sm font-semibold transition hover:border-[var(--primaria)] hover:bg-[var(--primaria)] hover:text-white">
+                        <a href={linkPessoa(site, c)} target="_blank" className="flex items-center justify-center gap-2 rounded-xl border border-black/10 py-3 text-sm font-semibold transition hover:border-[var(--primaria)] hover:bg-[var(--primaria)] hover:text-white">
                           <MessageCircle size={16} /> {c.telefone}
                         </a>
                       )}
@@ -326,7 +336,7 @@ export default function App({ site }: { site: Site }) {
             <h4 className="font-display mb-4 font-bold text-white">Contato</h4>
             <ul className="grid gap-2">
               {[...site.contatos, ...(site.consultor ? [site.consultor] : [])].map((c) => c.whatsapp && (
-                <li key={c.nome}><a href={`https://wa.me/${c.whatsapp}`} target="_blank" className="hover:text-[var(--destaque)]">{c.setor}: {c.telefone}</a></li>
+                <li key={c.nome}><a href={linkPessoa(site, c)} target="_blank" className="hover:text-[var(--destaque)]">{c.setor}: {c.telefone}</a></li>
               ))}
               {site.email && <li><a href={`mailto:${site.email}`} className="hover:text-[var(--destaque)]">{site.email}</a></li>}
               {site.cnpj && <li>CNPJ {site.cnpj}</li>}
