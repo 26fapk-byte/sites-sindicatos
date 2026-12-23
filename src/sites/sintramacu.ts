@@ -52,7 +52,6 @@ export const sintramacu: Site = {
   contatos: [
     { setor: 'Presidente', nome: 'Valmir José Siqueira', descricao: '', telefone: '(33) 98455-9567', whatsapp: '5533984559567' },
     { setor: 'Administrador', nome: 'Olivio José Siqueira Filho', descricao: '', telefone: '(33) 99803-6516', whatsapp: '5533998036516' },
-    { setor: 'Vice-tesoureiro', nome: 'Valdir Siqueira', descricao: '', telefone: '(33) 98424-2752', whatsapp: '5533984242752' },
   ],
   vagas: {
     titulo: 'Quer trabalhar com o SINTRAMAÇU?',

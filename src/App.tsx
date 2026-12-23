@@ -232,7 +232,7 @@ export default function App({ site }: { site: Site }) {
           <section id="diretoria" className="bg-neutral-50 py-24">
             <div className="mx-auto max-w-6xl px-5">
               <Titulo selo="Governança & atendimento direto" titulo="Fale com a diretoria" texto={`Contatos oficiais do ${site.sigla}.`} />
-              <div className="grid gap-5 md:grid-cols-3">
+              <div className={`mx-auto grid gap-5 ${site.contatos.length === 2 ? 'max-w-3xl md:grid-cols-2' : 'md:grid-cols-3'}`}>
                 {site.contatos.map((c, i) => (
                   <Reveal key={c.nome} delay={i * 0.08}>
                     <GlowCard className="flex h-full flex-col p-7">
